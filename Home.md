@@ -19,3 +19,46 @@
 * UC-05: Usuário consulta a posição e o destino do elevador (interno)
 * UC-06: Usuário master gerencia conjunto de andares por elevador
 * UC-07: Usuário consulta a direção e a posição do elevador (externo)
+
+```mermaid
+
+classDiagram
+direction TB
+    class Elevador {
+	    +andarAtual : string
+        +andarDeDestino : string
+        +conjuntoDeAndaresAtendidos : int[]
+        +destinos : int[] 
+        +pesoAtual : int
+        +verificarPeso()
+        +calcularProximoAndar()
+        +removerAndarDestino()
+        +abrirPorta()
+        +fecharPorta()
+    }
+
+    class Andares{
+        +andaresCadastrados : Dicionario<int, booleano>
+        +andarEhVip(numeroAndar)
+
+    }
+
+    class Biometria{
+        +usuarioReconhecido : bool
+        +usuarioTemPermissao : bool
+        +dadosBiometricos : string
+        +escanearFace(dadosBiometricos)
+    }
+
+    class Usuario{
+        +nome : string
+        +dadosBiometricos : string
+        +usuarioVip : boolean
+        +autenticarUsuario(dadosBiometricos)
+    }
+
+    class UsuarioMaster{
+        -usuarios : Usuario[]
+    }
+
+```
