@@ -81,6 +81,7 @@ direction TB
         +verificarPeso()
         +adicionarAndarDestino(andar)
         +calcularProximoAndar()
+        +chegouNoAndarDestino()
         +removerAndarDestino()
         +abrirPorta()
         +fecharPorta()
