@@ -125,6 +125,7 @@ class Log {
     +acao : string
     +descricao : string
     +registrarAcao(usuario, acao, descricao)
+    +mostrarLogs()
 }
 
 UsuarioMaster --> Log : consulta
