@@ -13,14 +13,59 @@
 1. Usuário insere login e senha
 2. Sistema rejeita usuários (credenciais inválidos)
 
-* UC-02: Usuário master consulta os logs de atividades dos usuários
-* UC-03: Usuário chama elevador
-* UC-04: Usuário seleciona o destino
-* UC-05: Usuário consulta a posição e o destino do elevador (interno)
-* UC-06: Usuário master gerencia conjunto de andares por elevador
-* UC-07: Usuário consulta a direção e a posição do elevador (externo)
+## UC-02: Usuário master consulta os logs de atividades dos usuários
+
+### Fluxo Principal
+1. Usuário master acessa o sistema.
+2. Sistema exibe opções de controle.
+3. Usuário seleciona “Consultar logs”.
+4. Sistema exibe lista de logs filtráveis por data, usuário ou tipo de ação.
+
+### Fluxo Alternativo
+1. Não há logs registrados. O sistema exibe a mensagem: “Nenhuma atividade encontrada”.
+
+## UC-03: Usuário chama elevador
+
+### Fluxo Principal
+1. Usuário pressiona botão de chamada no andar desejado.
+2. Sistema identifica o elevador mais próximo disponível.
+3. Elevador se desloca até o andar.
+4. Sistema acende indicador luminoso “Elevador vindo”.
+
+### Fluxo Alternativo
+1. Todos os elevadores ocupados. O sistema exibe “Aguarde”.
+
+## UC-04: Usuário seleciona o destino
+
+### Fluxo Principal
+1. Usuário entra no elevador e seleciona andar.
+2. Sistema registra o destino.
+3. Elevador inicia movimento e mostra andar atual e destino.
+
+### Fluxo Alternativo
+1. Andar VIP e usuário não autorizado, acesso negado, mensagem no painel.
+
+## UC-05: Usuário consulta a posição e o destino do elevador (interno)
+
+## UC-06: Usuário master gerencia conjunto de andares por elevador
+
+### Fluxo Principal
+1. Usuário master acessa “Configuração de elevadores”.
+2. Seleciona elevador.
+3. Define faixa de andares atendidos.
+4. Sistema salva alterações.
+
+### Fluxo Alternativo
+1. Andar fora do limite permitido. O sistema exibe erro.
+
+## UC-07: Usuário consulta a direção e a posição do elevador (externo)
+
+### Fluxo Principal
+1. Usuário olha o painel externo.
+2. Sistema exibe seta (subindo/descendo) e andar atual do elevador.
 
 ```mermaid
+
 
 classDiagram
 direction TB
@@ -30,7 +75,11 @@ direction TB
         +conjuntoDeAndaresAtendidos : int[]
         +destinos : int[] 
         +pesoAtual : int
+        +pesoMaximo : int
+        +direcao : string
+        +estado : string
         +verificarPeso()
+        +adicionarAndarDestino(andar)
         +calcularProximoAndar()
         +removerAndarDestino()
         +abrirPorta()
@@ -38,16 +87,18 @@ direction TB
     }
 
     class Andares{
-        +andaresCadastrados : Dicionario<int, booleano>
+        +andaresCadastrados : Dicionario<int, boolean>
         +andarEhVip(numeroAndar)
+        +cadastrarAndar(numeroAndar, ehVip)
 
     }
 
     class Biometria{
-        +usuarioReconhecido : bool
-        +usuarioTemPermissao : bool
+        +usuarioReconhecido : boolean
+        +usuarioTemPermissao : boolean
         +dadosBiometricos : string
         +escanearFace(dadosBiometricos)
+        +validarAcesso(usuario)
     }
 
     class Usuario{
@@ -59,6 +110,25 @@ direction TB
 
     class UsuarioMaster{
         -usuarios : Usuario[]
+        +adicionarUsuario(usuario)
+        +removerUsuario(usuario)
+        +alterarPermissao(usuario, permissao)
+        +consultarLogs()
     }
+
+class Log {
+    +id : int
+    +dataHora : datetime
+    +usuario : string
+    +acao : string
+    +descricao : string
+    +registrarAcao(usuario, acao, descricao)
+}
+
+UsuarioMaster --> Log : consulta
+Usuario --> Log : gera
+Usuario --> Biometria : autentica com
+Biometria --> Elevador : autoriza uso
+Elevador --> Andares : acessa andares
 
 ```
