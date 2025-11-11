@@ -64,8 +64,9 @@
 1. Usuário olha o painel externo.
 2. Sistema exibe seta (subindo/descendo) e andar atual do elevador.
 
-```mermaid
+# Diagrama de Classes
 
+```mermaid
 
 classDiagram
 direction TB
@@ -133,3 +134,13 @@ Biometria --> Elevador : autoriza uso
 Elevador --> Andares : acessa andares
 
 ```
+
+# Diagrama de Estados
+
+## Elevador
+
+<img width="790" height="306" alt="image" src="https://github.com/user-attachments/assets/cc85d251-1f4e-423b-af2a-7ba0eb9b074e" />
+
+## Biometria
+
+<img width="617" height="293" alt="image" src="https://github.com/user-attachments/assets/13e73647-3b6a-4e15-a6c5-f791232f42da" />
