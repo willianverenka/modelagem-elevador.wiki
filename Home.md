@@ -159,3 +159,20 @@ Não possui diagrama de estados pois:
 
 * Atua mais como um controlador ou gestor de usuários, executando ações pontuais: adicionar, remover, alterar permissões, consultar logs.
 * Essas ações não representam uma sequência de estados, mas apenas operações independentes.
+* Motivo: Não há uma transição de “estados internos” — o objeto só executa funções administrativas.
+
+## Log
+
+Não possui diagrama de estados pois:
+
+* Armazena registros de eventos (quem fez o quê, quando e onde).
+* Cada log é um dado imutável, criado uma vez e nunca mais muda de estado.
+* Motivo: Não há comportamento dinâmico — o log não evolui, apenas é persistido e consultado.
+
+## Andares
+
+Não possui diagrama de estados pois:
+
+* Contém apenas informações estruturais (quais andares existem, quais são VIP etc.).
+* Não muda de estado ao longo do tempo, apenas é consultada ou atualizada quando um novo andar é cadastrado.
+* Motivo: Atua como estrutura de dados, sem comportamento que justifique um diagrama de estados.
