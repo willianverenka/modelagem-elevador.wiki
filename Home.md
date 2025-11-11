@@ -144,3 +144,18 @@ Elevador --> Andares : acessa andares
 ## Biometria
 
 <img width="617" height="293" alt="image" src="https://github.com/user-attachments/assets/13e73647-3b6a-4e15-a6c5-f791232f42da" />
+
+## Usuario
+
+Não possui diagrama de estados pois:
+
+ * Representa dados estáticos de uma pessoa (nome, biometria, se é VIP etc.).
+ * Não tem um ciclo de vida com estados mutáveis — o usuário não “muda de estado”, ele apenas é consultado ou autenticado.
+ * Motivo: É uma classe essencialmente de entidade, não de comportamento dinâmico.
+
+## Usuario Master
+
+Não possui diagrama de estados pois:
+
+* Atua mais como um controlador ou gestor de usuários, executando ações pontuais: adicionar, remover, alterar permissões, consultar logs.
+* Essas ações não representam uma sequência de estados, mas apenas operações independentes.
