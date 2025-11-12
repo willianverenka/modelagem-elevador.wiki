@@ -158,7 +158,7 @@ class Sensores {
     - pesoAtual : int
     - pesoMaximo: int
     - situacaoDeIncendio: boolean
-    - situacaoDeEmergencia: boolean
+    - situacaoDeEmergenciaGenerica: boolean
     + executaProtocoloDeEmergencia(protocolo)
 }
 
