@@ -88,9 +88,8 @@ direction TB
 	    +andarAtual : string
         +andarDeDestino : string
         +conjuntoDeAndaresAtendidos : int[]
+        +situacaoDeEmergencia : booolean
         +destinos : int[] 
-        +pesoAtual : int
-        +pesoMaximo : int
         +direcao : string
         +estado : string
         +verificarPeso()
@@ -153,6 +152,14 @@ class PainelInterno {
     +selecionaAndarDestino()
     +exibeDestino()
     +exibePosicaoDoElevador()
+}
+
+class Sensores {
+    - pesoAtual : int
+    - pesoMaximo: int
+    - situacaoDeIncendio: boolean
+    - situacaoDeEmergencia: boolean
+    + executaProtocoloDeEmergencia(protocolo)
 }
 
 
