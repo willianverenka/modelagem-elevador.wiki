@@ -128,6 +128,20 @@ class Log {
     +mostrarLogs()
 }
 
+class PainelExterno {
+    -elevador : Elevador
+    +solicitaElevador()
+    +exibePosicaoDoElevador()
+}
+
+class PainelInterno {
+    -elevador : Elevador
+    +selecionaAndarDestino()
+    +exibeDestino()
+    +exibePosicaoDoElevador()
+}
+
+
 UsuarioMaster --> Log : consulta
 Usuario --> Log : gera
 Usuario --> Biometria : autentica com
