@@ -1,6 +1,6 @@
 # Casos de uso
 
-![Diagrama sem nome](https://github.com/user-attachments/assets/94d7065e-ccce-4355-be33-bb470ba7205a)
+![Diagrama sem nome(1)](https://github.com/user-attachments/assets/028f6b59-cdf5-4803-af86-a8131a842ffa)
 
 ##  UC-01: Usuário master concede permissões
 ### Fluxo principal
@@ -241,12 +241,18 @@ Elevador --> Andares : acessa andares
 
 <img width="617" height="293" alt="image" src="https://github.com/user-attachments/assets/13e73647-3b6a-4e15-a6c5-f791232f42da" />
 
+## Sensores
+
+<img width="1432" height="340" alt="image" src="https://github.com/user-attachments/assets/3c96c8a7-f20a-4cd8-8c20-f0a6d44072c8" />
+
+
+
 ## Usuario
 
 Não possui diagrama de estados pois:
 
  * Representa dados estáticos de uma pessoa (nome, biometria, se é VIP etc.).
- * Não tem um ciclo de vida com estados mutáveis — o usuário não “muda de estado”, ele apenas é consultado ou autenticado.
+ * Não tem um ciclo de vida com estados mutáveis.
  * Motivo: É uma classe essencialmente de entidade, não de comportamento dinâmico.
 
 ## Usuario Master
@@ -255,7 +261,7 @@ Não possui diagrama de estados pois:
 
 * Atua mais como um controlador ou gestor de usuários, executando ações pontuais: adicionar, remover, alterar permissões, consultar logs.
 * Essas ações não representam uma sequência de estados, mas apenas operações independentes.
-* Motivo: Não há uma transição de “estados internos” — o objeto só executa funções administrativas.
+* Motivo: Não há uma transição de estados internos, o objeto só executa funções administrativas.
 
 ## Log
 
@@ -263,7 +269,7 @@ Não possui diagrama de estados pois:
 
 * Armazena registros de eventos (quem fez o quê, quando e onde).
 * Cada log é um dado imutável, criado uma vez e nunca mais muda de estado.
-* Motivo: Não há comportamento dinâmico — o log não evolui, apenas é persistido e consultado.
+* Motivo: Não há comportamento dinâmico
 
 ## Andares
 
@@ -271,4 +277,4 @@ Não possui diagrama de estados pois:
 
 * Contém apenas informações estruturais (quais andares existem, quais são VIP etc.).
 * Não muda de estado ao longo do tempo, apenas é consultada ou atualizada quando um novo andar é cadastrado.
-* Motivo: Atua como estrutura de dados, sem comportamento que justifique um diagrama de estados.
+* Motivo: Atua como estrutura de dados
