@@ -66,7 +66,6 @@
 
 ### Fluxo Principal
 1. Painel emite aviso de carga excedida
-2. Cancela o trajeto do elevador
 3. Portas se abrem
 3. Elevador permanece parado enquanto o limite de carga é excedido
 
@@ -152,6 +151,7 @@ class PainelInterno {
     +selecionaAndarDestino()
     +exibeDestino()
     +exibePosicaoDoElevador()
+    +exibeAlertaPeso()
 }
 
 class Sensores {
@@ -170,6 +170,66 @@ Biometria --> Elevador : autoriza uso
 Elevador --> Andares : acessa andares
 
 ```
+# Diagrama de Atividades
+## UC-01: Usuário master concede permissões
+<img width="820" height="1020" alt="image" src="https://github.com/user-attachments/assets/69e535b8-4cd6-457a-9abd-8d03c68da99f" />
+
+## UC-02: Usuário master consulta os logs de atividades dos usuários
+<img width="662" height="729" alt="image" src="https://github.com/user-attachments/assets/ec91bd78-a818-4cea-89d3-9184aef99e45" />
+
+## UC-03: Usuário chama elevador
+
+<img width="325" height="342" alt="image" src="https://github.com/user-attachments/assets/19708d86-200f-48f7-aa31-c5ae50a56f03" />
+
+## UC-04: Usuário seleciona o destino
+<img width="530" height="742" alt="image" src="https://github.com/user-attachments/assets/0de0b57e-90f1-4ffd-9905-5c2b5b7e70e2" />
+
+## UC-05: Elevadores deslocam ao térreo (segurança de incêndio)
+<img width="687" height="311" alt="image" src="https://github.com/user-attachments/assets/a731e6b3-7564-42bb-a582-24029f908011" />
+
+## UC-06:
+<img width="396" height="606" alt="image" src="https://github.com/user-attachments/assets/83967871-ceea-46be-ab0c-52f797ab719f" />
+
+## UC-07:
+<img width="876" height="526" alt="image" src="https://github.com/user-attachments/assets/e91b12d3-8d11-4c21-bffd-7350fb5065a3" />
+
+## UC-08:
+<img width="1046" height="629" alt="image" src="https://github.com/user-attachments/assets/2e13f4c6-6124-4776-a00b-40b9da2b8626" />
+
+# Diagrama de Sequencia
+
+## UC-01
+
+<img width="1063" height="525" alt="image" src="https://github.com/user-attachments/assets/949ff37d-1710-49e2-9dcd-8a6513654dc2" />
+
+## UC-02
+
+<img width="1428" height="705" alt="image" src="https://github.com/user-attachments/assets/f745fee9-1d65-4cf5-af1e-6be7e83e1fef" />
+
+## UC-03
+
+<img width="979" height="749" alt="image" src="https://github.com/user-attachments/assets/92bf85a5-53b5-47e9-8ff9-e3b4f260b222" />
+
+## UC-04
+
+<img width="1371" height="1082" alt="image" src="https://github.com/user-attachments/assets/ecbbb517-a52c-460e-87e2-2c215b6326ec" />
+
+## UC-05
+
+<img width="848" height="1147" alt="image" src="https://github.com/user-attachments/assets/2807f8fa-3239-4159-80e5-84553ea91607" />
+
+## UC-06
+
+<img width="1219" height="719" alt="image" src="https://github.com/user-attachments/assets/507c76e5-d571-46a5-9bfd-def5fc45a816" />
+
+## UC-07
+
+<img width="1428" height="1001" alt="image" src="https://github.com/user-attachments/assets/09641dc7-e1fb-4369-8cf2-1987b369261b" />
+
+## UC-08
+
+<img width="819" height="1149" alt="image" src="https://github.com/user-attachments/assets/005ad0ad-e81e-47d0-acf9-351a22fa31d8" />
+
 
 # Diagrama de Estados
 
