@@ -45,7 +45,11 @@
 ### Fluxo Alternativo
 1. Andar VIP e usuário não autorizado, acesso negado, mensagem no painel.
 
-## UC-05: Usuário consulta a posição e o destino do elevador (interno)
+## UC-05: Elevadores deslocam ao térreo (segurança de incêndio)
+1. Elevadores cancelam o trajeto atual
+2. Elevadores se deslocam para o térreo
+3. Elevadores abrem a porta
+4. Elevadores permanecem parados
 
 ## UC-06: Usuário master gerencia conjunto de andares por elevador
 
@@ -58,11 +62,21 @@
 ### Fluxo Alternativo
 1. Andar fora do limite permitido. O sistema exibe erro.
 
-## UC-07: Usuário consulta a direção e a posição do elevador (externo)
+## UC-07: Elevador pausa o funcionamento (Segurança de carga)
 
 ### Fluxo Principal
-1. Usuário olha o painel externo.
-2. Sistema exibe seta (subindo/descendo) e andar atual do elevador.
+1. Painel emite aviso de carga excedida
+2. Cancela o trajeto do elevador
+3. Portas se abrem
+3. Elevador permanece parado enquanto o limite de carga é excedido
+
+## UC-08: Elevador desloca ao andar mais próximo
+
+### Fluxo Principal
+1. Elevador cancela o trajeto
+2. Elevador se desloca ao andar mais próximo
+3. Portas se abrem e permanecem até a saída de todos os passageiros
+4. Portas se fecham
 
 # Diagrama de Classes
 
